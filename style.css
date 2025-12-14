@@ -1,0 +1,300 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #240b36 0%, #c31432 100%); /* Глубокий фиолетовый в красный */
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --card-border: rgba(255, 255, 255, 0.15);
+    --text-white: #ffffff;
+    --text-gray: rgba(255, 255, 255, 0.7);
+    --font-main: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-white);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.header-icons i {
+    font-size: 1.2rem;
+    margin-left: 20px;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: 0.3s;
+}
+.header-icons i:hover { opacity: 1; }
+
+/* HERO CARD */
+.hero-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 50px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.big-quote-icon {
+    font-size: 3rem;
+    color: rgba(255,255,255,0.2);
+    margin-bottom: 20px;
+}
+
+.quote-text {
+    font-size: 1.8rem;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+.quote-author {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    margin-bottom: 40px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+button {
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #d53369 0%, #daae51 100%);
+    color: white;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(213, 51, 105, 0.4); }
+
+.btn-secondary {
+    background: rgba(255,255,255,0.15);
+    color: white;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.25); }
+
+/* GRID SYSTEM */
+.main-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+.left-column, .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* GENERAL CARD */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 25px;
+}
+.card h3 {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* CATEGORIES */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.cat-btn {
+    color: white;
+    justify-content: center;
+    padding: 15px 10px;
+    font-size: 0.9rem;
+    flex-direction: column;
+    gap: 5px;
+}
+.cat-btn i { font-size: 1.2rem; margin-bottom: 5px; }
+
+/* Category Colors */
+.blue { background: #2980b9; }
+.green { background: #27ae60; }
+.red { background: #c0392b; }
+.yellow { background: #f39c12; }
+.purple { background: #8e44ad; }
+.teal { background: #16a085; }
+
+/* DAILY QUOTES */
+.daily-quotes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.mini-quote {
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 12px;
+}
+.mini-quote p { font-size: 0.9rem; margin-bottom: 5px; font-style: italic; }
+.mini-quote span { font-size: 0.75rem; color: var(--text-gray); }
+
+/* FAVORITES */
+.fav-item {
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+.fav-item p { font-size: 0.85rem; margin-bottom: 8px; }
+.fav-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem; color: var(--text-gray);
+}
+.fav-footer i { cursor: pointer; color: #e74c3c; }
+
+/* STATS & AUTHORS */
+.stats-row { display: flex; flex-direction: column; gap: 12px; }
+.stat-line { display: flex; align-items: center; font-size: 0.9rem; color: var(--text-gray); }
+.stat-line i { width: 25px; }
+.stat-line span { margin-left: auto; color: white; font-weight: 700; }
+
+.authors-list { display: flex; flex-direction: column; gap: 10px; }
+.author-row { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-gray); border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;}
+.author-row span:last-child { color: white; font-weight: 600; }
+
+/* Адаптив */
+@media (max-width: 900px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    .quote-text { font-size: 1.4rem; }
+}
+
+/* =================================================================
+   ДОПОЛНИТЕЛЬНЫЕ СТИЛИ (НОВЫЙ ДИЗАЙН)
+   ================================================================= */
+
+/* 1. Стилизация заголовков карточек */
+.card h3 {
+    /* Добавляем градиентную линию под заголовком */
+    border-bottom: 2px solid; 
+    border-image: linear-gradient(to right, #d53369, #daae51, transparent) 1;
+    padding-bottom: 12px;
+}
+
+/* 2. Общий стиль для элементов списка (fav, mini-quote) для лучшей читаемости */
+.fav-item, .mini-quote {
+    transition: transform 0.2s, box-shadow 0.2s;
+    /* Улучшаем внешний вид при наведении */
+}
+.fav-item:hover, .mini-quote:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* 3. Стилизация кнопки "Очистить" в блоке "Избранные цитаты" */
+.favorites-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Убираем стандартный отступ, чтобы использовать собственный бордер из h3 */
+    margin-bottom: 0; 
+}
+.favorites-header h3 {
+    /* Сбрасываем нижний бордер, чтобы он не конфликтовал с родительским элементом */
+    border-bottom: none; 
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.delete-all {
+    /* Делаем кнопку более выразительной */
+    color: #e74c3c; 
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(231, 76, 60, 0.1); /* Легкий красный фон */
+    transition: background-color 0.3s;
+}
+
+.delete-all:hover {
+    background: rgba(231, 76, 60, 0.2);
+    color: #ffcccc; /* Светло-красный при наведении */
+}
+
+/* 4. Стилизация иконки удаления в избранном */
+.fav-footer i.fa-trash {
+    font-size: 1rem;
+    padding: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e74c3c;
+    transition: background-color 0.2s, color 0.2s;
+}
+.fav-footer i.fa-trash:hover {
+    background: #e74c3c;
+    color: var(--text-white);
+}
+
+/* 5. Улучшение видимости счетчика статистики */
+.stat-line span {
+    /* Градиентный цвет для значений */
+    background: -webkit-linear-gradient(90deg, #d53369, #daae51);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 1.1rem;
+}
+
+/* 6. Улучшение адаптивности кнопок (для мобильных устройств) */
+@media (max-width: 600px) {
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    .hero-buttons button {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
