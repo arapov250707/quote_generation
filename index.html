@@ -6,20 +6,20 @@
     <title>QuoteGen - Генератор Цитат</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="./style.css">
-
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23240b36%22/><text x=%2250%22 y=%2280%22 font-size=%2270%22 font-family=%22serif%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22white%22>”</text></svg>">
 </head>
 <body>
-
     <div class="container">
         <header>
             <div class="logo">
                 <i class="fa-solid fa-quote-left"></i> QuoteGen
             </div>
             <div class="header-icons">
-                <i class="fa-solid fa-bookmark" onclick="saveFavorite()" title="Добавить в избранное"></i>
-                <i class="fa-solid fa-share" onclick="alert('Функция поделиться не реализована.')" title="Поделиться"></i>
-                <i class="fa-solid fa-gear" onclick="alert('Настройки не реализованы.')" title="Настройки"></i>
+                <i class="fa-solid fa-bookmark" id="btnHeaderFav" title="Добавить в избранное"></i>
+                <i class="fa-solid fa-share" id="btnShare" title="Поделиться"></i>
+                <i class="fa-solid fa-gear" id="btnSettings" title="Переключить фон"></i>
             </div>
         </header>
 
@@ -31,14 +31,14 @@
             </div>
             
             <div class="hero-buttons">
-                <button class="btn-primary" onclick="generateNewQuote()">
+                <button class="btn-primary" id="btnNewQuote">
                     <i class="fa-solid fa-rotate"></i> Новая цитата
                 </button>
-                <button class="btn-secondary" onclick="copyQuote()">
+                <button class="btn-secondary" id="btnCopy">
                     <i class="fa-regular fa-copy"></i> Копировать
                 </button>
-                <button class="btn-secondary" onclick="saveFavorite()">
-                    <i class="fa-solid fa-heart"></i> В избранное
+                <button class="btn-secondary" id="btnFavHero">
+                    <i class="fa-regular fa-heart" id="favIconHero"></i> В избранное
                 </button>
             </div>
         </div>
@@ -50,17 +50,17 @@
                 <div class="card">
                     <h3>Категории цитат</h3>
                     <div class="categories-grid">
-                        <button class="cat-btn blue" onclick="alert('Фильтрация не реализована.')"><i class="fa-solid fa-rocket"></i> Мотивация</button>
-                        <button class="cat-btn green" onclick="alert('Фильтрация не реализована.')"><i class="fa-solid fa-lightbulb"></i> Мудрость</button>
-                        <button class="cat-btn red" onclick="alert('Фильтрация не реализована.')"><i class="fa-solid fa-heart"></i> Любовь</button>
-                        <button class="cat-btn yellow" onclick="alert('Фильтрация не реализована.')"><i class="fa-solid fa-trophy"></i> Успех</button>
-                        <button class="cat-btn purple" onclick="alert('Фильтрация не реализована.')"><i class="fa-solid fa-seedling"></i> Жизнь</button>
-                        <button class="cat-btn teal" onclick="alert('Фильтрация не реализована.')"><i class="fa-solid fa-handshake"></i> Дружба</button>
+                        <button class="cat-btn blue" data-tag="motivational"><i class="fa-solid fa-rocket"></i> Мотивация</button>
+                        <button class="cat-btn green" data-tag="history"><i class="fa-solid fa-lightbulb"></i> Мудрость</button>
+                        <button class="cat-btn red" data-tag="love"><i class="fa-solid fa-heart"></i> Любовь</button>
+                        <button class="cat-btn yellow" data-tag="business"><i class="fa-solid fa-trophy"></i> Успех</button>
+                        <button class="cat-btn purple" data-tag="life"><i class="fa-solid fa-seedling"></i> Жизнь</button>
+                        <button class="cat-btn teal" data-tag="friendship"><i class="fa-solid fa-handshake"></i> Дружба</button>
                     </div>
                 </div>
 
                 <div class="card">
-                    <h3>Цитаты дня</h3>
+                    <h3>Цитата дня</h3>
                     <div class="daily-quotes-list">
                         <div class="mini-quote">
                             <p>"Единственный способ делать великую работу — любить то, что вы делаете."</p>
@@ -75,7 +75,7 @@
                 <div class="card favorites-card">
                     <div class="favorites-header">
                         <h3>Избранные цитаты</h3>
-                        <span class="delete-all" onclick="deleteAllFavorites()">
+                        <span class="delete-all" id="btnDeleteAll">
                              <i class="fa-solid fa-trash"></i> Очистить
                         </span>
                     </div>
@@ -85,224 +85,24 @@
                 </div>
 
                 <div class="card">
-                    <h3>Статистика</h3>
+                    <h3>Статистика сессии</h3>
                     <div class="stats-row">
-                        <div class="stat-line"><i class="fa-solid fa-quote-right"></i> Всего цитат <span>1,247</span></div>
+                        <div class="stat-line"><i class="fa-solid fa-quote-right"></i> Просмотрено <span><span id="statViewed">0</span></span></div>
                         <div class="stat-line"><i class="fa-solid fa-heart"></i> В избранном <span id="favCount">0</span></div>
-                        <div class="stat-line"><i class="fa-regular fa-calendar"></i> Дней подряд <span>1</span></div>
+                        <div class="stat-line"><i class="fa-regular fa-calendar"></i> Сегодня <span><span id="currentDate">--</span></span></div>
                     </div>
                 </div>
                 
                 <div class="card">
                     <h3>Популярные авторы</h3>
                     <div class="authors-list">
-                         <div class="author-row"><span>Альберт Эйнштейн</span> <span>45</span></div>
-                         <div class="author-row"><span>Марк Твен</span> <span>38</span></div>
+                         <div class="author-row"><span>Rumi</span> <span>Top 1</span></div>
+                         <div class="author-row"><span>Mark Twain</span> <span>Top 2</span></div>
                     </div>
                 </div>
 
             </div>
         </div>
     </div>
-
-    <script>
-        /* =================================================================
-           ЛОГИКА (JAVASCRIPT)
-           ================================================================= */
-
-        // ФУНКЦИЯ ПЕРЕВОДА (Использует MyMemory API)
-        async function translateFree(text) {
-            const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|ru`;
-            
-            try {
-                const response = await fetch(url);
-                const data = await response.json();
-
-                if (data.responseStatus === 200) {
-                    return data.responseData.translatedText;
-                } else {
-                    console.warn("Ошибка API перевода. Возвращаем оригинал.");
-                    return `[Ошибка перевода: ${text}]`;
-                }
-            } catch (error) {
-                console.error("Ошибка сети при переводе:", error);
-                return `[Не удалось перевести: ${text}]`;
-            }
-        }
-
-        // ОСНОВНАЯ ФУНКЦИЯ (Получение и перевод)
-        async function generateNewQuote() {
-            const quoteTextElement = document.getElementById('mainQuote');
-            const quoteAuthorElement = document.getElementById('mainAuthor');
-
-            // Очищаем предыдущие данные о цитате перед загрузкой
-            quoteTextElement.dataset.quote = '';
-            quoteTextElement.dataset.author = '';
-
-            // Устанавливаем состояние загрузки
-            quoteTextElement.innerText = "Загрузка и перевод...";
-            quoteAuthorElement.innerText = "";
-
-            try {
-                // 1. Запрос на получение английской цитаты
-                const response = await fetch('https://dummyjson.com/quotes/random');
-                
-                if (!response.ok) throw new Error('Ошибка сети при получении цитаты');
-
-                const data = await response.json();
-                const originalQuote = data.quote;
-                const author = data.author; // Автора не переводим
-
-                // 2. Переводим текст цитаты
-                const translatedQuote = await translateFree(originalQuote);
-
-                // 3. Обновляем элементы на странице
-                quoteTextElement.innerText = `"${translatedQuote}"`;
-                quoteAuthorElement.innerText = `— ${author}`; 
-
-                // 4. Сохраняем текущую цитату в data-атрибуты для функции 'Избранное'
-                quoteTextElement.dataset.quote = translatedQuote;
-                quoteTextElement.dataset.author = author;
-
-            } catch (error) {
-                console.error(error);
-                quoteTextElement.innerText = "Не удалось загрузить цитату. Проверьте подключение к интернету или API.";
-                quoteAuthorElement.innerText = "";
-            }
-        }
-
-        // ФУНКЦИЯ КОПИРОВАНИЯ
-        function copyQuote() {
-            const quoteText = document.getElementById('mainQuote').innerText;
-            const quoteAuthor = document.getElementById('mainAuthor').innerText;
-            
-            const fullQuote = `${quoteText} ${quoteAuthor}`;
-
-            navigator.clipboard.writeText(fullQuote)
-                .then(() => {
-                    alert("Цитата скопирована!");
-                })
-                .catch(err => {
-                    console.error('Ошибка при копировании: ', err);
-                    alert("Не удалось скопировать цитату.");
-                });
-        }
-
-
-        // =================================================================
-        // ФУНКЦИИ ИЗБРАННОГО
-        // =================================================================
-
-        /**
-         * Сохраняет текущую цитату в localStorage
-         */
-        function saveFavorite() {
-            const quoteTextElement = document.getElementById('mainQuote');
-            const quoteText = quoteTextElement.dataset.quote;
-            const quoteAuthor = quoteTextElement.dataset.author;
-
-            if (!quoteText || quoteText.includes("Загрузка")) {
-                alert("Сначала дождитесь загрузки цитаты!");
-                return;
-            }
-
-            const newFavorite = { text: quoteText, author: quoteAuthor, timestamp: Date.now() };
-
-            // 1. Получаем существующие избранные цитаты
-            const favorites = JSON.parse(localStorage.getItem('favoriteQuotes')) || [];
-
-            // 2. Проверяем, чтобы цитата не была добавлена дважды
-            const exists = favorites.some(fav => fav.text === newFavorite.text);
-            
-            if (exists) {
-                alert('Эта цитата уже есть в избранном!');
-                return;
-            }
-
-            // 3. Добавляем новую цитату и сохраняем
-            favorites.push(newFavorite);
-            localStorage.setItem('favoriteQuotes', JSON.stringify(favorites));
-
-            alert('Цитата добавлена в избранное!');
-            
-            // Обновляем список на странице
-            renderFavorites();
-        }
-
-        /**
-         * Удаляет цитату из localStorage
-         * @param {number} timestampToRemove - метка времени цитаты для удаления.
-         */
-        function removeFavorite(timestampToRemove) {
-             if (!confirm("Вы уверены, что хотите удалить эту цитату?")) return;
-
-            let favorites = JSON.parse(localStorage.getItem('favoriteQuotes')) || [];
-            
-            // Фильтруем массив по метке времени
-            favorites = favorites.filter(fav => fav.timestamp !== timestampToRemove);
-            
-            localStorage.setItem('favoriteQuotes', JSON.stringify(favorites));
-            renderFavorites(); // Обновляем отображение
-        }
-        
-        /**
-         * Удаляет все избранные цитаты
-         */
-        function deleteAllFavorites() {
-            if (confirm("Вы уверены, что хотите удалить ВСЕ избранные цитаты? Это действие необратимо.")) {
-                localStorage.removeItem('favoriteQuotes');
-                renderFavorites();
-            }
-        }
-
-        /**
-         * Отображает все избранные цитаты из localStorage в списке
-         */
-        function renderFavorites() {
-            const favoritesList = document.getElementById('favoritesList');
-            const favCountElement = document.getElementById('favCount'); // Для статистики
-            const favorites = JSON.parse(localStorage.getItem('favoriteQuotes')) || [];
-            
-            // Обновляем счетчик
-            if (favCountElement) {
-                favCountElement.textContent = favorites.length;
-            }
-
-            // Очищаем текущий список
-            favoritesList.innerHTML = '';
-
-            if (favorites.length === 0) {
-                favoritesList.innerHTML = '<p style="font-style: italic; color: #888;">Нет избранных цитат.</p>';
-                return;
-            }
-
-            // Создаем элементы для каждой цитаты
-            favorites.forEach(fav => {
-                const item = document.createElement('div');
-                item.className = 'fav-item';
-                
-                // Используем timestamp в качестве уникального ID для удаления
-                const itemTimestamp = fav.timestamp; 
-
-                item.innerHTML = `
-                    <p>"${fav.text.substring(0, 100)}${fav.text.length > 100 ? '...' : ''}"</p>
-                    <div class="fav-footer">
-                        <span>— ${fav.author}</span>
-                        <i class="fa-solid fa-trash" onclick="removeFavorite(${itemTimestamp})"></i>
-                    </div>
-                `;
-                favoritesList.appendChild(item);
-            });
-        }
-
-
-        // =================================================================
-        // ЗАПУСК ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
-        // =================================================================
-        document.addEventListener('DOMContentLoaded', () => {
-            generateNewQuote();
-            renderFavorites(); // Загружаем избранные цитаты сразу
-        });
-    </script>
 </body>
 </html>
